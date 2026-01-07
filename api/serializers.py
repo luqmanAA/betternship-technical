@@ -5,6 +5,8 @@ from api.models import Book
 
 
 class BookSerializer(serializers.ModelSerializer):
+    borrowed_by = serializers.ReadOnlyField(source='borrowed_by.username')
+
     class Meta:
         model = Book
         fields = (
